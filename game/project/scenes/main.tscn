@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+size = Vector2(100, 100)
+
+[node name="Main" type="Node3D"]
+
+[node name="HordeDirector" type="HordeDirector" parent="."]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("ground_mesh")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-50, 30, 0)
+shadow_enabled = true
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 30, 30)
+rotation_degrees = Vector3(-45, 0, 0)
