@@ -1,0 +1,24 @@
+#!/usr/bin/env python
+# ruff: noqa: F821 (SCons provides SConscript, Glob and Default)
+
+# Builds the game's C++ code into a library that Godot loads (a GDExtension).
+# Run `scons` from this folder. See README.md.
+
+# The bindings target the 4.7 API, which newer engines (such as our 4.8-dev fork) also load.
+# After changing the engine's own API, pass custom_api_file=<path to extension_api.json> instead.
+env = SConscript("godot-cpp/SConstruct", {"api_version": "4.7"})
+
+env.Append(CPPPATH=["src/"])
+
+# macOS libraries leave out the CPU type, so `arch=arm64` and the default universal build
+# both produce the file name that zombie_rts.gdextension expects.
+name = "libzombie_rts.{}.{}".format(env["platform"], env["target"])
+if env["platform"] != "macos":
+    name += "." + env["arch"]
+
+library = env.SharedLibrary(
+    "project/bin/{}{}".format(name, env["SHLIBSUFFIX"]),
+    source=Glob("src/*.cpp"),
+)
+
+Default(library)
